@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Сторінку не знайдено</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo">📋 Дошка оголошень</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="error-page">
+      <div class="error-code">404</div>
+      <h1 class="error-title"><%= message || 'Сторінку не знайдено' %></h1>
+      <p class="error-desc">На жаль, ресурс, який ви шукаєте, не існує або був видалений.</p>
+      <a href="/" class="btn btn-primary">🏠 На головну</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 Дошка оголошень</p>
+    </div>
+  </footer>
+</body>
+</html>

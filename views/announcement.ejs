@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= announcement.title %> — Дошка оголошень</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo">📋 Дошка оголошень</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="/" class="back-link">← Назад до оголошень</a>
+
+    <article class="detail-card">
+      <div class="detail-header">
+        <span class="badge badge-<%= announcement.category %>">
+          <%= categoryLabels[announcement.category] %>
+        </span>
+      </div>
+
+      <h1 class="detail-title"><%= announcement.title %></h1>
+
+      <div class="detail-meta">
+        <span class="detail-price">💰 Ціна: <strong><%= announcement.price.toLocaleString('uk-UA') %> грн</strong></span>
+        <span class="detail-date">📅 Опубліковано: <%= formatDate(announcement.createdAt) %></span>
+      </div>
+
+      <section class="detail-section">
+        <h2 class="section-label">Опис</h2>
+        <div class="detail-desc">
+          <% announcement.description.split('\n').forEach(line => { %>
+            <p><%= line %></p>
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="detail-section contact-block">
+        <h2 class="section-label">Контакти</h2>
+        <p class="contact-info">📞 <%= announcement.contactInfo %></p>
+      </section>
+
+      <div class="detail-actions">
+        <a href="/" class="btn btn-secondary">← Назад</a>
+        <button id="delete-btn" class="btn btn-danger">🗑 Видалити</button>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 Дошка оголошень</p>
+    </div>
+  </footer>
+
+  <script>
+    const deleteBtn = document.querySelector('#delete-btn');
+    const announcementId = <%= announcement.id %>;
+
+    deleteBtn.addEventListener('click', async () => {
+      if (!confirm('Ви впевнені що хочете видалити це оголошення?')) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`/announcements/${announcementId}`, {
+          method: 'DELETE',
+        });
+
+        if (response.ok) {
+          window.location.href = '/';
+        } else {
+          alert('Помилка при видаленні. Спробуйте ще раз.');
+        }
+      } catch (error) {
+        alert('Помилка при видаленні. Перевірте з\'єднання.');
+      }
+    });
+  </script>
+</body>
+</html>

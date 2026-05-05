@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дошка оголошень</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo">📋 Дошка оголошень</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Панель пошуку та дій -->
+    <section class="toolbar">
+      <form method="GET" action="/" class="search-form">
+        <input
+          type="text"
+          name="search"
+          value="<%= search %>"
+          placeholder="Шукати оголошення..."
+          class="search-input"
+        />
+        <button type="submit" class="btn btn-secondary">🔍 Знайти</button>
+
+        <select name="sort" class="sort-select" onchange="this.form.submit()">
+          <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Новіші спочатку</option>
+          <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>Старіші спочатку</option>
+        </select>
+      </form>
+
+      <a href="/announcements" class="btn btn-primary">＋ Додати оголошення</a>
+    </section>
+
+    <!-- Список оголошень -->
+    <% if (announcements.length === 0) { %>
+      <div class="empty-state">
+        <span class="empty-icon">🔎</span>
+        <p>Оголошень не знайдено</p>
+        <% if (search) { %>
+          <a href="/" class="btn btn-secondary">Показати всі</a>
+        <% } %>
+      </div>
+    <% } else { %>
+      <div class="announcements-grid">
+        <% announcements.forEach(ann => { %>
+          <article class="card">
+            <div class="card-header">
+              <span class="badge badge-<%= ann.category %>">
+                <%= categoryLabels[ann.category] %>
+              </span>
+              <time class="card-date"><%= formatDate(ann.createdAt) %></time>
+            </div>
+
+            <h2 class="card-title"><%= ann.title %></h2>
+
+            <p class="card-desc">
+              <%= ann.description.length > 100
+                    ? ann.description.substring(0, 100) + '...'
+                    : ann.description %>
+            </p>
+
+            <div class="card-footer">
+              <span class="card-price"><%= ann.price.toLocaleString('uk-UA') %> грн</span>
+              <a href="/announcements/<%= ann.id %>" class="btn btn-outline">Детальніше →</a>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+
+      <!-- Пагінація -->
+      <% if (totalPages > 1) { %>
+        <nav class="pagination" aria-label="Пагінація">
+          <% if (currentPage > 1) { %>
+            <a href="/?page=<%= currentPage - 1 %>&search=<%= search %>&sort=<%= sort %>"
+               class="page-btn">← Попередня</a>
+          <% } else { %>
+            <span class="page-btn disabled">← Попередня</span>
+          <% } %>
+
+          <div class="page-numbers">
+            <% for (let i = 1; i <= totalPages; i++) { %>
+              <% if (i === currentPage) { %>
+                <span class="page-num current"><%= i %></span>
+              <% } else { %>
+                <a href="/?page=<%= i %>&search=<%= search %>&sort=<%= sort %>"
+                   class="page-num"><%= i %></a>
+              <% } %>
+            <% } %>
+          </div>
+
+          <% if (currentPage < totalPages) { %>
+            <a href="/?page=<%= currentPage + 1 %>&search=<%= search %>&sort=<%= sort %>"
+               class="page-btn">Наступна →</a>
+          <% } else { %>
+            <span class="page-btn disabled">Наступна →</span>
+          <% } %>
+        </nav>
+      <% } %>
+    <% } %>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 Дошка оголошень</p>
+    </div>
+  </footer>
+</body>
+</html>
